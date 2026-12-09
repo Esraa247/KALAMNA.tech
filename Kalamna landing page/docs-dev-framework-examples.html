@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kalamna Docs — Framework examples</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=DM+Sans:opsz,wght@9..40,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="docs.css"/>
+</head>
+<body>
+<nav class="docs-nav">
+  <div class="nav-brand">
+    <a class="nav-logo" href="index.html" aria-label="Kalamna"><img class="nav-logo-base" src="assets/nav-logo.svg" alt="Kalamna" width="125" height="21"><span class="nav-logo-shimmer" aria-hidden="true"></span></a>
+    <span class="divider"></span>
+    <a class="nav-website" href="index.html">Website<img src="assets/icon-external.svg" alt="" width="14" height="14"></a>
+  </div>
+  <div class="docs-search"><img src="assets/docs-search.svg" alt="" width="16" height="16"><span>Search docs…</span></div>
+  <div class="nav-right">
+    <button class="nav-lang" type="button"><img src="assets/icon-globe.svg" alt="" width="16" height="16"><span dir="auto">عربي</span></button>
+    <a class="nav-signup" href="index.html#contact">Sign up</a>
+  </div>
+</nav>
+<div class="docs-body">
+<aside class="docs-sidebar">
+<div class="audience"><a class="" href="docs.html">Business teams</a><a class="active" href="docs-dev-widget-integration.html">Developers</a></div>
+<div class="nav-group"><div class="label">Get started</div>
+<a class="nav-item" href="docs-dev-widget-integration.html">Widget integration</a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-item" href="docs-dev-configuration-attributes.html">Configuration attributes</a>
+<a class="nav-item" href="docs-dev-runtime-api.html">Runtime API and events</a>
+<a class="nav-item active" href="docs-dev-framework-examples.html">Framework examples</a>
+</div>
+<div class="nav-group"><div class="label">Mobile apps</div>
+<a class="nav-item" href="docs-dev-embedded-mode.html">Embedded mode</a>
+</div>
+<div class="nav-group"><div class="label">Branding</div>
+<a class="nav-item" href="docs-dev-branding-and-debugging.html">Branding and debugging</a>
+</div>
+<div class="nav-group"><div class="label">More</div>
+<a class="nav-item" href="docs-security-and-privacy.html">Security and privacy</a>
+<a class="nav-item" href="docs-roadmap.html">Roadmap</a>
+</div>
+</aside>
+<main class="docs-article">
+<p class="breadcrumb">Docs / Developers / Reference</p>
+<div class="article-title"><div class="title-wrap"><h1>Framework examples</h1></div>
+<button class="copy-md" type="button" id="copyMd"><img src="assets/docs-copy.svg" alt="" width="16" height="16"><span class="lbl">Copy as Markdown</span></button></div>
+<p class="lead">Copy the example for your stack. Each one loads the script only once.</p>
+<h2 class="article-h2" id="html">HTML</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">HTML</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;script src="https://widget.kalamna.tech/widget.iife.js"
+  data-kalamna-api-key="YOUR_API_KEY"
+  data-kalamna-mode="floating"
+  data-kalamna-theme="dark"
+  data-kalamna-language="ar"
+  data-kalamna-position="bottom-right"&gt;
+&lt;/script&gt;</code></pre></div>
+<h2 class="article-h2" id="vanilla-js">Vanilla JS</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">JS</span><button class="copy" type="button">Copy</button></div><pre><code>if (!document.querySelector('script[data-kalamna-api-key]')) {
+  const script = document.createElement('script');
+  script.src = 'https://widget.kalamna.tech/widget.iife.js';
+  script.async = true;
+  script.setAttribute('data-kalamna-api-key', 'YOUR_API_KEY');
+  script.setAttribute('data-kalamna-mode', 'floating');
+  script.setAttribute('data-kalamna-theme', 'dark');
+  script.setAttribute('data-kalamna-language', 'ar');
+  script.setAttribute('data-kalamna-position', 'bottom-right');
+  document.body.appendChild(script);
+}</code></pre></div>
+<h2 class="article-h2" id="react">React</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">JSX</span><button class="copy" type="button">Copy</button></div><pre><code>import { useEffect } from 'react';
+
+export function KalamnaWidgetScript() {
+  useEffect(() =&gt; {
+    if (document.querySelector('script[data-kalamna-api-key]')) return;
+    const script = document.createElement('script');
+    script.src = 'https://widget.kalamna.tech/widget.iife.js';
+    script.async = true;
+    script.setAttribute('data-kalamna-api-key', 'YOUR_API_KEY');
+    script.setAttribute('data-kalamna-mode', 'floating');
+    script.setAttribute('data-kalamna-theme', 'dark');
+    script.setAttribute('data-kalamna-language', 'ar');
+    document.body.appendChild(script);
+    return () =&gt; window.KalamnaWidgetAPI?.destroy();
+  }, []);
+  return null;
+}</code></pre></div>
+<h2 class="article-h2" id="vue">Vue</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">JS</span><button class="copy" type="button">Copy</button></div><pre><code>import { onMounted, onBeforeUnmount } from 'vue';
+
+onMounted(() =&gt; {
+  if (document.querySelector('script[data-kalamna-api-key]')) return;
+  const script = document.createElement('script');
+  script.src = 'https://widget.kalamna.tech/widget.iife.js';
+  script.async = true;
+  script.setAttribute('data-kalamna-api-key', 'YOUR_API_KEY');
+  script.setAttribute('data-kalamna-mode', 'floating');
+  script.setAttribute('data-kalamna-theme', 'dark');
+  script.setAttribute('data-kalamna-language', 'ar');
+  document.body.appendChild(script);
+});
+onBeforeUnmount(() =&gt; {
+  window.KalamnaWidgetAPI?.destroy();
+});</code></pre></div>
+<h2 class="article-h2" id="android">Android</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">Kotlin</span><button class="copy" type="button">Copy</button></div><pre><code>webView.settings.javaScriptEnabled = true
+webView.settings.domStorageEnabled = true
+webView.settings.allowFileAccess = false
+webView.settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+
+val html = """
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;style&gt;html, body { margin: 0; padding: 0; background: transparent; }&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;script src="https://widget.kalamna.tech/widget.iife.js"
+    data-kalamna-api-key="YOUR_API_KEY"
+    data-kalamna-mode="embedded"
+    data-kalamna-show-embedded-close="true"
+    data-kalamna-theme="dark"
+    data-kalamna-language="ar"&gt;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+""".trimIndent()
+
+webView.loadDataWithBaseURL(
+  "https://widget.kalamna.tech",
+  html, "text/html", "utf-8", null
+)
+// Control from native:
+// webView.evaluateJavascript("window.KalamnaWidgetAPI?.open()", null)</code></pre></div>
+<h2 class="article-h2" id="flutter">Flutter</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">Dart</span><button class="copy" type="button">Copy</button></div><pre><code>import 'package:webview_flutter/webview_flutter.dart';
+
+final controller = WebViewController()
+  ..setJavaScriptMode(JavaScriptMode.unrestricted)
+  ..loadHtmlString('''
+&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;script src="https://widget.kalamna.tech/widget.iife.js"
+    data-kalamna-api-key="YOUR_API_KEY"
+    data-kalamna-mode="embedded"
+    data-kalamna-show-embedded-close="true"
+    data-kalamna-theme="dark"
+    data-kalamna-language="ar"&gt;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+''');
+// Control from Flutter:
+// await controller.runJavaScript("window.KalamnaWidgetAPI?.open()");
+return WebViewWidget(controller: controller);</code></pre></div>
+<h2 class="article-h2" id="react-native">React Native</h2>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">JSX</span><button class="copy" type="button">Copy</button></div><pre><code>import { WebView } from 'react-native-webview';
+
+const html = `&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;script src="https://widget.kalamna.tech/widget.iife.js"
+    data-kalamna-api-key="YOUR_API_KEY"
+    data-kalamna-mode="embedded"
+    data-kalamna-show-embedded-close="true"
+    data-kalamna-theme="dark"
+    data-kalamna-language="ar"&gt;
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;`;
+
+export default function SupportScreen() {
+  return &lt;WebView originWhitelist={['*']} source={{ html }} /&gt;;
+}</code></pre></div>
+<div class="page-footer"><a class="pf-link pf-prev" href="docs-dev-runtime-api.html"><span class="lbl">Previous</span><span class="t">← Runtime API and events</span></a><a class="pf-link pf-next" href="docs-dev-embedded-mode.html"><span class="lbl">Next</span><span class="t">Embedded mode →</span></a></div>
+</main>
+<aside class="docs-toc"><div class="label">On this page</div><nav class="toc-links"><a href="#html">HTML</a><a href="#vanilla-js">Vanilla JS</a><a href="#react">React</a><a href="#vue">Vue</a><a href="#android">Android</a><a href="#flutter">Flutter</a><a href="#react-native">React Native</a></nav></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

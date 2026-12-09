@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kalamna Docs — Widget integration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500&family=DM+Sans:opsz,wght@9..40,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="docs.css"/>
+</head>
+<body>
+<nav class="docs-nav">
+  <div class="nav-brand">
+    <a class="nav-logo" href="index.html" aria-label="Kalamna"><img class="nav-logo-base" src="assets/nav-logo.svg" alt="Kalamna" width="125" height="21"><span class="nav-logo-shimmer" aria-hidden="true"></span></a>
+    <span class="divider"></span>
+    <a class="nav-website" href="index.html">Website<img src="assets/icon-external.svg" alt="" width="14" height="14"></a>
+  </div>
+  <div class="docs-search"><img src="assets/docs-search.svg" alt="" width="16" height="16"><span>Search docs…</span></div>
+  <div class="nav-right">
+    <button class="nav-lang" type="button"><img src="assets/icon-globe.svg" alt="" width="16" height="16"><span dir="auto">عربي</span></button>
+    <a class="nav-signup" href="index.html#contact">Sign up</a>
+  </div>
+</nav>
+<div class="docs-body">
+<aside class="docs-sidebar">
+<div class="audience"><a class="" href="docs.html">Business teams</a><a class="active" href="docs-dev-widget-integration.html">Developers</a></div>
+<div class="nav-group"><div class="label">Get started</div>
+<a class="nav-item active" href="docs-dev-widget-integration.html">Widget integration</a>
+</div>
+<div class="nav-group"><div class="label">Reference</div>
+<a class="nav-item" href="docs-dev-configuration-attributes.html">Configuration attributes</a>
+<a class="nav-item" href="docs-dev-runtime-api.html">Runtime API and events</a>
+<a class="nav-item" href="docs-dev-framework-examples.html">Framework examples</a>
+</div>
+<div class="nav-group"><div class="label">Mobile apps</div>
+<a class="nav-item" href="docs-dev-embedded-mode.html">Embedded mode</a>
+</div>
+<div class="nav-group"><div class="label">Branding</div>
+<a class="nav-item" href="docs-dev-branding-and-debugging.html">Branding and debugging</a>
+</div>
+<div class="nav-group"><div class="label">More</div>
+<a class="nav-item" href="docs-security-and-privacy.html">Security and privacy</a>
+<a class="nav-item" href="docs-roadmap.html">Roadmap</a>
+</div>
+</aside>
+<main class="docs-article">
+<p class="breadcrumb">Docs / Developers / Get started</p>
+<div class="article-title"><div class="title-wrap"><h1>Widget integration</h1></div>
+<button class="copy-md" type="button" id="copyMd"><img src="assets/docs-copy.svg" alt="" width="16" height="16"><span class="lbl">Copy as Markdown</span></button></div>
+<p class="lead">For frontend teams that want a controlled integration in a real website or app.</p>
+<h2 class="article-h2" id="before-you-start">Before you start</h2>
+<div class="checklist"><div class="check-item"><span class="box"><img src="assets/docs-check.svg" alt="" width="14" height="14"></span><p>The widget loads from the Kalamna CDN and works with static HTML, React, Angular, Vue, and similar stacks</p></div><div class="check-item"><span class="box"><img src="assets/docs-check.svg" alt="" width="14" height="14"></span><p>Mount it once, high in your app, so it isn’t duplicated on route changes</p></div><div class="check-item"><span class="box"><img src="assets/docs-check.svg" alt="" width="14" height="14"></span><p>For mobile apps, use embedded mode inside a WebView. It isn’t a native SDK</p></div><div class="check-item"><span class="box"><img src="assets/docs-check.svg" alt="" width="14" height="14"></span><p>Using a coding assistant? Copy this page as Markdown so attribute names stay exact</p></div></div>
+<h2 class="article-h2" id="integration-steps">Integration steps</h2>
+<div class="steps"><div class="step"><div class="step-num">1</div><div class="step-text"><h3>Load the script once</h3><p>In the app shell, root layout, or site footer.</p></div></div><div class="step"><div class="step-num">2</div><div class="step-text"><h3>Pass the configuration</h3><p>The API key is required. Mode defaults to floating. Theme, language, position, and auto-open are recommended.</p></div></div><div class="step"><div class="step-num">3</div><div class="step-text"><h3>Test Arabic and English</h3><p>Check the starting language, and that Arabic replies switch the widget to right-to-left.</p></div></div><div class="step"><div class="step-num">4</div><div class="step-text"><h3>Use the runtime API if needed</h3><p>Open, close, or change theme and language from your code.</p></div></div><div class="step"><div class="step-num">5</div><div class="step-text"><h3>Document the setup</h3><p>Save the final snippet and defaults so the business team knows what’s live.</p></div></div></div>
+<div class="codeblock"><div class="codeblock-head"><span class="lang">HTML</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;script src="https://widget.kalamna.tech/widget.iife.js"
+  data-kalamna-api-key="YOUR_API_KEY"
+  data-kalamna-mode="floating"
+  data-kalamna-theme="dark"
+  data-kalamna-language="ar"
+  data-kalamna-position="bottom-right"&gt;
+&lt;/script&gt;</code></pre></div>
+<div class="callout warning"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><p>Don’t commit a real API key to public source control. Keep YOUR_API_KEY as a placeholder in docs and samples.</p></div>
+<div class="page-footer end"><a class="pf-link pf-next" href="docs-dev-configuration-attributes.html"><span class="lbl">Next</span><span class="t">Configuration attributes →</span></a></div>
+</main>
+<aside class="docs-toc"><div class="label">On this page</div><nav class="toc-links"><a href="#before-you-start">Before you start</a><a href="#integration-steps">Integration steps</a></nav></aside>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Enterprise building">
+<path id="Building outline" d="M13 7V2H3V18H17V7H13ZM13 7V18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFAFA"/>
+<path id="Office windows" d="M6 5H7M10 5H11M6 8H7M10 8H11M6 11H7M10 11H11" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFAFA"/>
+<path id="Annex windows" d="M15 10V11M15 13V14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFAFA"/>
+<path id="Entrance" d="M7 18V14H10V18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFAFA"/>
+</g>
+</svg>

@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kalamna — Your customers speak. Kalamna understands.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=Inter:wght@400&family=Noto+Sans+Arabic:wght@400&family=Instrument+Serif:ital@0;1&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --dark-blue: #00203c;
+    --serif-blue: #4794dc;
+    --blue-logo: #52c2ff;
+    --blue-logo-2: #2c76ff;
+    --blue-logo-3: #16f3ef;
+    --subtitle: #6a7282;
+    --text-nav: #4b5565;
+    --demo-stroke: #ecf3ff;
+    --track: #cecece;
+    --page-bg: #f8f8f7;
+    --card-shadow: 0px 28px 56px -12px rgba(51,122,250,0.16), 0px 8px 16px -4px rgba(31,64,176,0.06), 0px 1px 2px 0px rgba(15,23,41,0.05);
+    --card-border: rgba(15,23,41,0.07);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page-bg);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    color: var(--dark-blue);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 43px;
+    padding: 110px 20px 72px;
+    overflow: hidden;
+  }
+
+  .content {
+    position: relative;
+    width: 1160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ---------- Hero copy ---------- */
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    z-index: 3;
+  }
+
+  .hero-title {
+    width: 700px;
+    margin: 0;
+    font-weight: 500;
+    font-size: 58px;
+    line-height: 81px;
+    color: var(--dark-blue);
+    letter-spacing: -0.5px;
+  }
+  .hero-title em {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--serif-blue);
+    letter-spacing: 0;
+  }
+
+  .hero-sub {
+    width: 746px;
+    margin: 12px 0 0;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 32px;
+    color: var(--subtitle);
+  }
+
+  .cta {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    padding: 12.6px 25.3px;
+    border: none;
+    border-radius: 12.65px;
+    cursor: pointer;
+    color: #fff;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 500;
+    font-size: 21.16px;
+    line-height: 31.7px;
+    white-space: nowrap;
+    background: linear-gradient(to left, #2c76ff 22.31%, #16f3ef 123.73%);
+    box-shadow: 0px 10.3px 7.7px rgba(24,173,203,0.25), 0px 4.1px 3.1px rgba(24,173,203,0.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover { transform: translateY(-1px); box-shadow: 0px 14px 10px rgba(24,173,203,0.30), 0px 4.1px 3.1px rgba(24,173,203,0.25); }
+  .cta:active { transform: translateY(0); }
+
+  /* ---------- Mockup stage ---------- */
+  .mockup {
+    position: relative;
+    width: 1160px;
+    height: 594px;
+    margin-top: 25px;
+  }
+
+  .floor-glow {
+    position: absolute;
+    left: 50%;
+    top: -24px;
+    width: 1441px;
+    height: 635px;
+    transform: translateX(-50%);
+    filter: blur(70px);
+    opacity: 0.11;
+    background: linear-gradient(90deg, #52c2ff 17.7%, #2c76ff 43.2%, #16f3ef 99.9%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* glassy card base */
+  .glass {
+    position: relative;
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.9);
+    pointer-events: none;
+  }
+
+  .card { position: absolute; z-index: 2; }
+
+  .eyebrow {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--subtitle);
+    white-space: nowrap;
+  }
+  .icon-box {
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .icon-box img { display: block; }
+
+  /* --- Metrics pill (top-left) --- */
+  .card-metrics {
+    left: 2px; top: 104px; width: 270px;
+    transform: rotate(2deg);
+  }
+  .card-metrics .inner { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .row-head { display: flex; align-items: center; gap: 8px; }
+  .metrics-stats { display: flex; }
+  .stat { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+  .stat .num { font-weight: 600; font-size: 26px; line-height: 32px; color: var(--dark-blue); white-space: nowrap; }
+  .stat .lbl { font-weight: 400; font-size: 11px; line-height: 14px; color: var(--subtitle); white-space: nowrap; }
+  .progress { height: 3px; width: 100%; border-radius: 4px; background: var(--track); overflow: hidden; }
+  .progress > span { display: block; height: 3px; width: 92%; border-radius: 4px; background: linear-gradient(255deg, var(--blue-logo-3), var(--blue-logo-2)); }
+
+  /* --- Sentiment (top-right) --- */
+  .card-sentiment {
+    left: 880px; top: 95px; width: 280px;
+    transform: rotate(-2deg);
+  }
+  .sent-top { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .detected { display: flex; align-items: center; gap: 8px; }
+  .detected .dot { width: 6px; height: 6px; flex-shrink: 0; display: block; }
+  .detected .txt { font-weight: 600; font-size: 16px; line-height: 24px; color: var(--dark-blue); white-space: nowrap; }
+  .context-note { padding: 0 20px 20px; }
+  .context-surface {
+    display: flex; align-items: center; gap: 8px;
+    background: #f1f4fc; border-radius: 10px; padding: 8px 10px;
+  }
+  .context-surface img { display: block; flex-shrink: 0; }
+  .context-surface p { margin: 0; font-weight: 400; font-size: 12px; line-height: 20px; color: var(--subtitle); }
+
+  /* --- Customer message (bottom-left) --- */
+  .card-message {
+    left: 14px; top: 375px; width: 320px;
+    transform: rotate(-2deg);
+  }
+  .msg-conv { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .bubble {
+    position: relative;
+    padding: 14px 16px;
+    border-radius: 12px 12px 12px 4px;
+    overflow: hidden;
+  }
+  .bubble::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--blue-logo); opacity: 0.10;
+  }
+  .bubble p { position: relative; margin: 0; font-weight: 500; font-size: 18px; line-height: 26px; color: var(--dark-blue); }
+  .lang-ctx { padding: 0 20px 20px; }
+  .lang-ctx p { margin: 0; font-weight: 400; font-size: 13px; line-height: 18px; color: var(--subtitle); white-space: nowrap; }
+
+  /* --- Proactive outreach (bottom-right) --- */
+  .card-proactive {
+    left: 824px; top: 309px; width: 252px;
+    transform: rotate(2deg);
+  }
+  .card-proactive .inner { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .proactive-msg {
+    background: #f3f5f7; border-radius: 10px; padding: 8px 12px;
+  }
+  .proactive-msg p { margin: 0; font-weight: 400; font-size: 12px; line-height: 20px; color: var(--text-nav); }
+  .quick { display: flex; gap: 8px; }
+  .chip { padding: 6px 14px; border-radius: 8px; font-weight: 500; font-size: 12px; line-height: 16px; white-space: nowrap; }
+  .chip.dark { background: #021027; color: #fff; }
+  .chip.light { background: #fafafa; border: 1px solid #e2e3e4; color: #06131d; }
+
+  /* --- Center chat panel --- */
+  .center-panel {
+    position: absolute;
+    left: 50%; top: 45px;
+    transform: translateX(-50%);
+    width: 396px; height: 504px;
+    border-radius: 53px;
+    border: 5px solid var(--demo-stroke);
+    background: #ffffff;
+    box-shadow: 0px 24px 64px 4px rgba(157,182,248,0.22);
+    z-index: 2;
+    overflow: hidden;
+  }
+  .demo-frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  /* ---------- Integration ---------- */
+  .integration {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .integration .sub {
+    font-weight: 400; font-size: 16px; line-height: 32px;
+    color: #4b5162; opacity: 0.8; text-align: center;
+  }
+  .logos {
+    display: flex; align-items: center; gap: 23.3px;
+    padding: 6.9px 0;
+  }
+  .logos .logo { display: flex; align-items: center; }
+  .logos img { display: block; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1200px) {
+    .hero { padding-left: 0; padding-right: 0; }
+    .content { transform: scale(calc((100vw - 32px) / 1160)); transform-origin: top center; }
+    .hero { gap: 0; }
+    .integration { margin-top: calc(-1 * (935px - 935px * (100vw - 32px) / 1160) + 43px); }
+  }
+  @media (max-width: 720px) {
+    .content { transform: scale(calc((100vw - 16px) / 1160)); }
+  }
+
+  /* ========== Product / features section ========== */
+  .product {
+    --stroke: #e2e8f0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 60px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+
+  .product-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    width: 100%;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--stroke);
+  }
+  .product-head .head-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 597px;
+  }
+  .product-eyebrow {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 16px;
+    letter-spacing: 1.68px;
+    text-transform: uppercase;
+    color: #64748b;
+  }
+  .product-title {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 68px;
+    color: var(--dark-blue);
+  }
+  .product-head .head-right {
+    width: 563px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 72px;
+  }
+  .product-head .head-right p {
+    margin: 0;
+    width: 455px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 32px;
+    color: #475569;
+  }
+
+  .feature-grid {
+    width: 100%;
+    border: 1px solid var(--stroke);
+    box-sizing: border-box;
+  }
+  .feature-row { display: flex; }
+  .feature-row.row-1 .feature-card { border-bottom: 1px solid var(--stroke); }
+  .feature-card {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 229px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-sizing: border-box;
+    border-right: 1px solid var(--stroke);
+  }
+  .feature-card:last-child { border-right: none; }
+  .feature-row.row-2 .feature-card { justify-content: flex-start; }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #eff6ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-icon img { display: block; }
+  .feature-text { display: flex; flex-direction: column; gap: 10px; }
+  .feature-text h3 {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.3;
+    color: #192631;
+  }
+  .feature-text p {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.55;
+    color: #64748b;
+  }
+
+  @media (max-width: 1100px) {
+    .product { padding: 24px 32px 72px; }
+    .product-head { flex-direction: column; gap: 24px; }
+    .product-head .head-right { width: 100%; padding-top: 0; justify-content: flex-start; }
+    .product-head .head-right p { width: 100%; max-width: 563px; }
+    .product-title { font-size: 40px; line-height: 1.2; }
+  }
+  @media (max-width: 860px) {
+    .feature-row { flex-direction: column; }
+    .feature-card { border-right: none; border-bottom: 1px solid var(--stroke); }
+    .feature-grid .feature-row:last-child .feature-card:last-child { border-bottom: none; }
+  }
+
+  /* ========== Main nav ========== */
+  .site-nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 64px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 64px;
+    box-sizing: border-box;
+    background: rgba(250,250,250,0.7);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(15,23,42,0.06);
+  }
+
+  /* logo (dark wordmark + plus-lighter holographic sheen) */
+  .nav-logo { position: relative; display: block; width: 125px; height: 21px; flex-shrink: 0; }
+  .nav-logo-base { display: block; width: 125px; height: 21px; }
+  .nav-logo-shimmer {
+    position: absolute; inset: 0;
+    background-image: url("assets/nav-logo-texture-sm.png");
+    background-size: 160% auto;
+    background-position: center;
+    -webkit-mask-image: url("assets/nav-logo-mask.svg");
+    mask-image: url("assets/nav-logo-mask.svg");
+    -webkit-mask-size: 125px 21px; mask-size: 125px 21px;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    mix-blend-mode: plus-lighter;
+    pointer-events: none;
+  }
+
+  /* center links */
+  .nav-links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #060d15;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .15s ease;
+  }
+  .nav-link:hover { background-color: rgba(6,13,21,0.05); }
+  .nav-link .ext { width: 14px; height: 14px; display: block; flex-shrink: 0; }
+
+  /* right group */
+  .nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .nav-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    color: #475569;
+    transition: background-color .15s ease;
+  }
+  .nav-lang:hover { background-color: rgba(6,13,21,0.05); }
+  .nav-lang img { width: 16px; height: 16px; display: block; }
+  .nav-signup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 38px;
+    padding: 0 24.6px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: #021027;
+    color: #fafafa;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 30px;
+    white-space: nowrap;
+    transition: background-color .15s ease, transform .15s ease;
+  }
+  .nav-signup:hover { background: #0a1c3a; }
+  .nav-signup:active { transform: translateY(1px); }
+
+  @media (max-width: 1000px) {
+    .site-nav { padding: 0 24px; }
+    .nav-links { display: none; }
+  }
+
+  /* ========== Footer ========== */
+  .site-footer {
+    background: #ffffff;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+    box-sizing: border-box;
+  }
+  .footer-content { width: 1312px; max-width: 100%; box-sizing: border-box; padding: 0 64px; }
+  .footer-top { display: flex; flex-direction: column; gap: 60px; padding-bottom: 40px; }
+
+  .footer-logo-row { display: flex; align-items: center; gap: 20px; }
+  .footer-logo { position: relative; display: block; width: 179px; height: 30px; flex-shrink: 0; }
+  .footer-logo-base { display: block; width: 179px; height: 30px; }
+  .footer-logo-shimmer {
+    position: absolute; inset: 0;
+    background-image: url("assets/nav-logo-texture-sm.png");
+    background-size: 160% auto; background-position: center;
+    -webkit-mask-image: url("assets/nav-logo-mask.svg");
+    mask-image: url("assets/nav-logo-mask.svg");
+    -webkit-mask-size: 179px 30px; mask-size: 179px 30px;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
+    mix-blend-mode: plus-lighter; pointer-events: none;
+  }
+  .footer-rule { flex: 1 1 0; min-width: 0; height: 1px; background: #e5e8ee; }
+
+  .footer-cols { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .footer-col { flex: 1 1 0; min-width: 160px; display: flex; flex-direction: column; gap: 16px; }
+  .footer-col.connect { flex: 0 0 255px; max-width: 255px; }
+  .footer-col h4 {
+    margin: 0;
+    font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 16px; line-height: 1.2;
+    color: #343844;
+  }
+  .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col a {
+    font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 16px; line-height: 1.22;
+    color: #4b5162; text-decoration: none;
+    transition: color .15s ease;
+  }
+  .footer-col a:hover { color: #2c76ff; }
+
+  .footer-divider { width: 100%; height: 1px; background: #e5e8ee; }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px;
+    padding: 20px 0;
+  }
+  .footer-copy {
+    margin: 0;
+    font-family: "Inter", sans-serif; font-weight: 400; font-size: 14px; line-height: 1.4;
+    color: #626981;
+  }
+  .footer-copy .ar { font-family: "Noto Sans Arabic", "IBM Plex Sans Arabic", sans-serif; }
+
+  @media (max-width: 860px) {
+    .footer-content { padding: 0 24px; }
+    .footer-col, .footer-col.connect { flex: 1 1 40%; min-width: 140px; max-width: none; }
+  }
+  @media (max-width: 480px) {
+    .footer-col, .footer-col.connect { flex: 1 1 100%; }
+  }
+
+  /* ========== Contact (Talk to us) ========== */
+  .contact {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    background: var(--page-bg);
+    box-sizing: border-box;
+    padding: 80px 24px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  /* decorative wave graphics flanking the form (left + right portions of the art) */
+  .form-stage { position: relative; width: 786px; max-width: 100%; z-index: 1; }
+  .contact-waves {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translateX(-50%);
+    width: 786px; height: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .contact-waves img {
+    position: absolute; top: 0;
+    transform: translateY(-50%);
+    height: 330px; width: auto;
+    max-width: none; display: block;
+  }
+  .contact-waves .w-left { right: 50%; }
+  .contact-waves .w-right { left: 50%; transform: translateY(-50%) scaleX(-1); }
+  .contact-header, .form-card { position: relative; z-index: 1; }
+  .contact-header { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .contact-eyebrow {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 500; font-size: 14px; line-height: 16px;
+    letter-spacing: 1.68px; text-transform: uppercase; color: #64748b;
+  }
+  .contact-titleblock { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .contact-title {
+    margin: 0; max-width: 746px;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 48px; line-height: 68px;
+    color: var(--dark-blue);
+  }
+  .contact-sub {
+    margin: 0; max-width: 760px;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 18px; line-height: 28px;
+    color: #4b5565;
+  }
+  .contact-login { display: inline-flex; align-items: center; gap: 8px; }
+  .contact-login .ask { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 16px; color: #060d15; }
+  .contact-login a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 16px; color: #2c76ff;
+    text-decoration: none;
+  }
+  .contact-login a svg { display: block; }
+
+  /* form card */
+  .form-card {
+    width: 786px; max-width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1.3px solid rgba(15,23,42,0.07);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0px 15px 40px 0px rgba(0,32,60,0.06);
+    display: flex; flex-direction: column; gap: 25px;
+    margin-top: 0;
+  }
+  .form-row { display: flex; gap: 20px; }
+  .form-field { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .form-label {
+    display: flex; align-items: baseline; gap: 5px;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 18px; line-height: 26px; color: #0f172a;
+  }
+  .form-label .opt { font-weight: 400; color: #64748b; }
+  .form-input, .form-textarea {
+    width: 100%; box-sizing: border-box;
+    border: 1.3px solid #e3e8ef; border-radius: 12.7px;
+    background: #fff;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 18px; line-height: 28px; color: #0f172a;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .form-input { height: 61px; padding: 0 18px; }
+  .form-textarea { height: 167px; padding: 15px 18px; resize: vertical; }
+  .form-input::placeholder, .form-textarea::placeholder { color: #9aa4b2; }
+  .form-input:focus, .form-textarea:focus, .whatsapp:focus-within { border-color: #2c76ff; box-shadow: 0 0 0 3px rgba(44,118,255,0.12); }
+
+  .whatsapp {
+    display: flex; align-items: center; gap: 12.7px;
+    height: 61px; padding: 0 18px;
+    border: 1.3px solid #e3e8ef; border-radius: 12.7px; background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .whatsapp .prefix { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .whatsapp .prefix span { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 18px; color: #0f172a; }
+  .whatsapp .prefix .bar { width: 1.3px; height: 28px; background: #e3e8ef; }
+  .whatsapp input {
+    flex: 1; min-width: 0; border: none; outline: none; background: transparent;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 18px; line-height: 28px; color: #0f172a;
+  }
+  .whatsapp input::placeholder { color: #9aa4b2; }
+
+  .form-submit {
+    width: 100%; height: 68px; border: none; cursor: pointer;
+    border-radius: 16px;
+    background: linear-gradient(to left, #2c76ff 22.31%, #16f3ef 123.73%);
+    box-shadow: 0px 13px 9.8px rgba(24,173,203,0.25), 0px 5.2px 3.9px rgba(24,173,203,0.25);
+    color: #fff;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 26px; line-height: 39px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .form-submit:hover { transform: translateY(-1px); }
+  .form-submit:active { transform: translateY(0); }
+
+  @media (max-width: 720px) {
+    .contact-title { font-size: 34px; line-height: 1.2; }
+    .form-row { flex-direction: column; gap: 20px; }
+    .form-card { padding: 24px; }
+    .form-submit { font-size: 22px; }
+  }
+
+  /* ========== Pricing ========== */
+  .pricing {
+    width: 100%;
+    background: #f3f6fa;
+    padding: 64px 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+  }
+  .pricing-header { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .pricing-eyebrow {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 500; font-size: 14px; line-height: 16px;
+    letter-spacing: 1.68px; text-transform: uppercase; color: #64748b;
+  }
+  .pricing-title {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600; font-size: 48px; line-height: 68px;
+    color: var(--dark-blue);
+  }
+  .pricing-sub {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400; font-size: 18px; line-height: 28px;
+    color: #4b5565; max-width: 760px;
+  }
+
+  .pricing-body {
+    width: 100%; max-width: 1308px;
+    display: flex; flex-direction: column; gap: 38px;
+  }
+
+  .plans { display: flex; gap: 20px; align-items: stretch; }
+  .plan-card {
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; gap: 24px;
+    background: #fff;
+    border: 1px solid rgba(15,23,42,0.07);
+    border-radius: 20px;
+    padding: 32px 28px;
+    box-sizing: border-box;
+    position: relative;
+  }
+  .plan-card.featured { border: 2px solid #2c76ff; }
+  .plan-badge {
+    position: absolute; top: -15px; left: 24px;
+    display: inline-flex; align-items: center;
+    background: #2c76ff; color: #fff;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 13px; line-height: 18px;
+    padding: 6px 14px; border-radius: 999px;
+    box-shadow: 0px 6px 14px -4px rgba(50,122,251,0.35);
+  }
+  .plan-top { display: flex; flex-direction: column; gap: 6px; }
+  .plan-name { margin: 0; font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 20px; line-height: 28px; color: var(--dark-blue); }
+  .plan-desc { margin: 0; font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 15px; line-height: 22px; color: #4b5565; }
+  .plan-price { display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+  .plan-price .from { font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 15px; line-height: 18px; color: #4b5565; }
+  .plan-price .num { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 44px; line-height: 52px; letter-spacing: -0.88px; color: #021027; }
+  .plan-price .num.blue { color: #2c76ff; }
+  .plan-price .unit { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 15px; line-height: 22px; color: #4b5565; }
+
+  .plan-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 40px; border-radius: 8px;
+    border: 2px solid rgba(10,15,30,0.1);
+    background: #fafafa; color: #06131d;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 500; font-size: 16px; line-height: 1;
+    cursor: pointer; white-space: nowrap;
+    transition: background-color .15s ease, border-color .15s ease, transform .15s ease;
+  }
+  .plan-btn:hover { background: #f1f2f4; }
+  .plan-btn.primary {
+    height: 41px; border: none; color: #fff;
+    background: linear-gradient(to left, #2c76ff 22.31%, #16f3ef 123.73%);
+    box-shadow: 0px 10.3px 7.7px rgba(24,173,203,0.25), 0px 4.1px 3.1px rgba(24,173,203,0.25);
+  }
+  .plan-btn.primary:hover { transform: translateY(-1px); }
+
+  .plan-divider { height: 1px; width: 100%; background: rgba(15,23,42,0.07); }
+  .plan-features { display: flex; flex-direction: column; gap: 12px; }
+  .plan-feat { display: flex; gap: 10px; align-items: flex-start; }
+  .plan-feat img { width: 16px; height: 16px; display: block; flex-shrink: 0; margin-top: 3px; }
+  .plan-feat span { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 15px; line-height: 22px; color: #1e293b; }
+
+  /* enterprise row */
+  .enterprise-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; min-height: 86px; padding: 16px; border-radius: 20px;
+    box-shadow: 0px 20px 44px -12px rgba(15,31,77,0.25);
+    background: linear-gradient(174.04deg, #060d15 2.19%, #0a1a30 58.84%, #143d80 83.11%);
+  }
+  .enterprise-left { display: flex; align-items: center; gap: 14px; }
+  .enterprise-icon { width: 40px; height: 40px; border-radius: 10px; background: #4794dc; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .enterprise-icon img { width: 20px; height: 20px; display: block; }
+  .enterprise-copy { display: flex; flex-direction: column; gap: 2px; }
+  .enterprise-copy .t { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 16px; line-height: 24px; color: #fff; }
+  .enterprise-copy .d { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 14px; line-height: 20px; color: #a9b6c8; }
+  .enterprise-row .plan-btn { width: auto; padding: 0 24px; flex-shrink: 0; }
+
+  /* add-ons */
+  .addons { display: flex; flex-direction: column; gap: 16px; }
+  .addons-eyebrow {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 500; font-size: 12px; line-height: 16px;
+    letter-spacing: 1.44px; text-transform: uppercase; color: #64748b;
+  }
+  .addons-items { display: flex; gap: 20px; }
+  .addon-card {
+    flex: 1 1 0; min-width: 0;
+    display: flex; align-items: center; gap: 14px;
+    background: #fff; border: 1px solid rgba(15,23,42,0.07);
+    border-radius: 16px; padding: 20px; box-sizing: border-box;
+  }
+  .addon-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(50,122,251,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .addon-icon img { width: 20px; height: 20px; display: block; }
+  .addon-text { display: flex; flex-direction: column; gap: 2px; }
+  .addon-text .t { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 16px; line-height: 24px; color: #060d15; }
+  .addon-text .d { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 14px; line-height: 20px; color: #4b5565; }
+
+  .pricing-foot {
+    margin: 0; text-align: center;
+    font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 14px; line-height: 20px;
+    color: #64748b;
+  }
+
+  @media (max-width: 1100px) {
+    .pricing-title { font-size: 36px; line-height: 1.25; }
+    .plans { flex-wrap: wrap; }
+    .plan-card { flex: 1 1 calc(50% - 10px); }
+  }
+  @media (max-width: 680px) {
+    .plan-card { flex: 1 1 100%; }
+    .addons-items { flex-direction: column; }
+    .enterprise-row { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ========== Dashboard section ========== */
+  .dashboard {
+    --stroke: #e2e8f0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 60px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 47px;
+    box-sizing: border-box;
+  }
+  .dash-demo {
+    width: 100%;
+    max-width: 1160px;
+    aspect-ratio: 1160 / 664;
+    margin: 0 auto;
+    border-radius: 49px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(150.68deg, #e8fafc 5.98%, #f9fbfd 25.57%, #f9fbfd 50.5%, #d5f6f8 70.08%, #8ccef8 95.01%);
+    box-shadow: 0px 27.8px 67.9px 0px rgba(78,115,148,0.09);
+  }
+  .dash-screen {
+    position: relative;
+    width: 85.17%;        /* 988 / 1160 */
+    aspect-ratio: 988 / 603;
+    border: 5px solid #f3f7fc;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #ffffff;
+    box-sizing: border-box;
+  }
+  .dash-screen iframe { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
+  /* placeholder shown until the demo is added */
+  .dash-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Source Code Pro", monospace;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #b6c2d1;
+    background: #fbfdff;
+  }
+  @media (max-width: 1100px) {
+    .dashboard { padding: 24px 32px 72px; }
+    .product-title { font-size: 40px; line-height: 1.2; }
+  }
+
+  /* ========== How it works (stepper) ========== */
+  .howitworks {
+    --stroke: #e2e8f0;
+    --text-1: #4794dc;
+    --night: #021027;
+    --text-light: #9d9d9d;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 60px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+  }
+  /* shares .product-head structure */
+  .hiw-head .head-right { align-items: flex-end; }
+  .hiw-head .head-right p { width: 381px; }
+
+  .steps-stage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    height: 520px;
+    position: relative;
+  }
+
+  .steps-col {
+    position: relative;
+    flex: 1 1 540px;
+    max-width: 540px;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 72px), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 72px, #000 calc(100% - 72px), transparent 100%);
+  }
+  .steps-list {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    transition: transform .6s cubic-bezier(.4,0,.2,1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .step {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    opacity: .27;
+    transition: opacity .4s ease;
+    cursor: pointer;
+  }
+  .step.active { opacity: 1; cursor: default; }
+  .step-num {
+    font-family: "Source Code Pro", monospace;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--text-1);
+    padding: 4px 0 0;
+  }
+  .step-title {
+    margin: 0;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.25;
+    color: var(--night);
+  }
+  .step-desc {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--text-light);
+    max-width: 520px;
+  }
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 36px;
+    margin-top: 2px;
+  }
+  .step-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "DM Sans", sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    color: var(--text-1);
+    white-space: nowrap;
+  }
+  .step-tag::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--text-1);
+    flex-shrink: 0;
+  }
+
+  /* media column */
+  .media-col {
+    position: relative;
+    flex: 1 1 623px;
+    max-width: 623px;
+    min-width: 0;
+    aspect-ratio: 848 / 656;
+    height: auto;
+    max-height: 100%;
+  }
+  .media-card {
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    background: transparent;
+    opacity: 0;
+    transform: translateY(14px) scale(.985);
+    transition: opacity .55s ease, transform .55s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+  }
+  .media-card.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .demo-frame-step {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .media-progress {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 5.2%;            /* tracks the demo card's bottom inset (24/656) so it sits on the card's bottom edge */
+    width: 120px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(2,16,39,0.07);
+    overflow: hidden;
+    z-index: 5;
+  }
+  .media-progress > span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 2px;
+    background: #4794dc;
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  .media-progress.run > span { animation: hiwFill var(--bar-dur, 12s) linear forwards; }
+  @keyframes hiwFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* --- mock window (device screenshot reconstruction) --- */
+  .mw {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border: 1px solid #eceff4;
+    border-radius: 18px;
+    box-shadow: 0px 20px 48px -12px rgba(51,122,250,0.14), 0px 2px 6px rgba(15,23,41,0.05);
+    overflow: hidden;
+    font-family: "IBM Plex Sans", sans-serif;
+    color: #0b1b2b;
+  }
+  .mw.narrow { max-width: 300px; }
+  /* demo scales with the card so it always fits the 623x437 frame proportionally */
+  .media-card .mw { transform: scale(var(--demo-scale, 1)); transform-origin: center center; }
+  .mw-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 14px;
+    border-bottom: 1px solid #eef1f5;
+    background: #fbfcfe;
+  }
+  .mw-dots { display: flex; gap: 6px; }
+  .mw-dots i { width: 9px; height: 9px; border-radius: 50%; background: #e2e6ec; display: block; }
+  .mw-dots i:nth-child(1){ background:#ff8f8f; } .mw-dots i:nth-child(2){ background:#ffd27a; } .mw-dots i:nth-child(3){ background:#8fe0a4; }
+  .mw-url { flex: 1; font-size: 11px; color: #9aa4b2; background: #f1f3f7; border-radius: 6px; padding: 4px 10px; font-family: "Source Code Pro", monospace; }
+  .mw-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+
+  .mw-brand { display: flex; align-items: center; gap: 9px; }
+  .mw-logo {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1.5px solid; border-color: transparent;
+    background-image: linear-gradient(#fff,#fff), linear-gradient(135deg, var(--blue-logo-2), var(--blue-logo-3));
+    background-origin: border-box; background-clip: content-box, border-box;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; color: var(--blue-logo-2);
+  }
+  .mw-brand b { font-size: 14px; color: #0b1b2b; }
+  .mw h4 { margin: 0; font-size: 17px; font-weight: 600; color: #06131d; }
+  .mw .muted { margin: 0; font-size: 12px; color: #8a93a3; font-family: "DM Sans", sans-serif; }
+  .fld { display: flex; flex-direction: column; gap: 5px; }
+  .fld label { font-size: 11px; color: #64748b; font-weight: 500; }
+  .fld .inp { height: 34px; border-radius: 8px; border: 1px solid #e6eaf0; background: #f7f9fc; display: flex; align-items: center; padding: 0 11px; font-size: 12px; color: #aab2bf; font-family: "DM Sans", sans-serif; }
+  .btn-primary {
+    height: 36px; border-radius: 9px; border: none; cursor: default;
+    background: linear-gradient(255deg, var(--blue-logo-3) -10%, var(--blue-logo-2) 75%);
+    color: #fff; font-weight: 600; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .pill { font-size: 11px; font-weight: 500; padding: 5px 11px; border-radius: 999px; background: #eef3ff; color: #2c76ff; font-family: "DM Sans", sans-serif; }
+  .pill.ghost { background: #f1f3f7; color: #64748b; }
+  .pill.on { background: #021027; color: #fff; }
+  .mw .avatar-sm { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#9ec6ff,#2c76ff); color:#fff; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .member { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid #eef1f5; border-radius: 10px; }
+  .member .nm { font-size: 12.5px; font-weight: 600; }
+  .member .sub { font-size: 11px; color: #94a0ae; font-family: "DM Sans", sans-serif; }
+  .member .role { margin-left: auto; font-size: 11px; color: #2c76ff; background: #eef3ff; border-radius: 6px; padding: 4px 9px; font-weight: 500; }
+  .dropzone { border: 1.5px dashed #c7d6ea; border-radius: 12px; background: #f5f9ff; padding: 16px; text-align: center; color: #5a7799; font-size: 12px; font-family: "DM Sans", sans-serif; }
+  .filerow { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid #eef1f5; border-radius: 10px; }
+  .filerow .ext { width: 30px; height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: #fff; letter-spacing: .3px; }
+  .ext.pdf { background: #ef5b5b; } .ext.docx { background: #2c76ff; } .ext.txt { background: #64748b; }
+  .filerow .fn { font-size: 12px; font-weight: 500; }
+  .filerow .st { margin-left: auto; font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+  .st.done { color: #13885a; background: #e3f6ec; } .st.proc { color: #b4791a; background: #fdf1dc; }
+  .bar { height: 5px; border-radius: 4px; background: #edf0f5; overflow: hidden; }
+  .bar > span { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg,#2c76ff,#16f3ef); }
+  .keyfield { display: flex; align-items: center; gap: 8px; background: #0b1324; border-radius: 9px; padding: 9px 11px; }
+  .keyfield code { flex: 1; font-family: "Source Code Pro", monospace; font-size: 11px; color: #8fb8ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .keyfield .copy { font-size: 10px; font-weight: 600; color: #fff; background: rgba(255,255,255,0.14); border-radius: 6px; padding: 4px 9px; }
+  .snippet { background: #0b1324; border-radius: 10px; padding: 12px 13px; font-family: "Source Code Pro", monospace; font-size: 11px; line-height: 1.7; color: #c7d6f0; overflow: hidden; }
+  .snippet .tok { color: #6ea8ff; } .snippet .str { color: #7fe0a8; } .snippet .cm { color: #5b6b86; }
+  .stat-tiles { display: flex; gap: 10px; }
+  .tile { flex: 1; border: 1px solid #eef1f5; border-radius: 11px; padding: 11px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .tile .v { font-size: 20px; font-weight: 600; color: #06131d; }
+  .tile .k { font-size: 10.5px; color: #8a93a3; font-family: "DM Sans", sans-serif; }
+  .chatline { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; }
+  .chatline:nth-child(odd){ background: #f7f9fc; }
+  .chatline .nm { font-size: 12px; font-weight: 600; }
+  .chatline .msg { font-size: 11px; color: #94a0ae; font-family: "DM Sans", sans-serif; }
+  .chatline .tag { margin-left: auto; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+  .tag.urgent { color: #c0392b; background: #fde7e3; } .tag.happy { color: #13885a; background: #e3f6ec; }
+  .stars { color: #f5b400; font-size: 12px; letter-spacing: 1px; }
+  .widget-preview { position: relative; height: 128px; border-radius: 12px; border: 1px solid #eef1f5; background: #f4f7fb; overflow: hidden; }
+  .widget-preview.dark { background: #0d1626; border-color: #1c2740; }
+  .wp-launcher { position: absolute; right: 12px; bottom: 12px; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg,#2c76ff,#16f3ef); box-shadow: 0 8px 20px rgba(44,118,255,.35); display: flex; align-items: center; justify-content: center; }
+  .wp-bubble { position: absolute; right: 12px; bottom: 68px; max-width: 180px; background: #fff; border-radius: 12px 12px 4px 12px; padding: 9px 11px; font-size: 11px; color: #334; box-shadow: 0 10px 24px rgba(15,23,41,.12); font-family: "DM Sans", sans-serif; }
+
+  @media (max-width: 1100px) {
+    .howitworks { padding: 24px 32px 72px; }
+  }
+  @media (max-width: 960px) {
+    .steps-stage { height: auto; flex-direction: column; overflow: visible; gap: 32px; }
+    .steps-col { width: 100%; height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+    .steps-list { position: static; transform: none !important; gap: 28px; }
+    .step { width: 100%; opacity: 1 !important; cursor: default; }
+    .media-col { width: 100%; max-width: 623px; height: auto; aspect-ratio: 623 / 437; order: -1; }
+    .media-card { position: absolute; }
+  }
+</style>
+</head>
+<body>
+  <!-- Main nav -->
+  <nav class="site-nav">
+    <a class="nav-logo" href="#" aria-label="Kalamna">
+      <img class="nav-logo-base" src="assets/nav-logo.svg" alt="Kalamna" width="125" height="21" />
+      <span class="nav-logo-shimmer" aria-hidden="true"></span>
+    </a>
+
+    <div class="nav-links">
+      <a class="nav-link" href="#">Product</a>
+      <a class="nav-link" href="#howitworks">How it works</a>
+      <a class="nav-link" href="#">Dashboard</a>
+      <a class="nav-link" href="#">Pricing</a>
+      <a class="nav-link" href="docs.html">Docs<img class="ext" src="assets/icon-external.svg" alt="" width="14" height="14" /></a>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-lang" type="button">
+        <img src="assets/icon-globe.svg" alt="" width="16" height="16" />
+        <span dir="auto">عربي</span>
+      </button>
+      <button class="nav-signup" type="button">Sign up</button>
+    </div>
+  </nav>
+
+  <main class="hero">
+    <div class="content">
+      <!-- Hero copy -->
+      <div class="hero-copy">
+        <h1 class="hero-title">Your <em>customers</em> speak. Kalamna understands.</h1>
+        <p class="hero-sub">An AI support agent that understands Egyptian customers. It knows your business, reads each customer&rsquo;s mood, solves what it can, and brings in your team only when it matters, 24/7.</p>
+        <button class="cta">Start free</button>
+      </div>
+
+      <!-- Mockup stage -->
+      <div class="mockup">
+        <div class="floor-glow"></div>
+
+        <!-- Metrics pill (top-left) -->
+        <div class="card card-metrics">
+          <div class="glass">
+            <div class="inner">
+              <div class="row-head">
+                <span class="icon-box"><img src="assets/icon-live-chats.svg" alt="" width="18" height="18" /></span>
+                <span class="eyebrow">Agent activity</span>
+              </div>
+              <div class="metrics-stats">
+                <div class="stat"><span class="num">37</span><span class="lbl">Active chats</span></div>
+                <div class="stat"><span class="num">1.4s</span><span class="lbl">Avg. response</span></div>
+                <div class="stat"><span class="num">94%</span><span class="lbl">Satisfaction</span></div>
+              </div>
+              <div class="progress"><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentiment (top-right) -->
+        <div class="card card-sentiment">
+          <div class="glass">
+            <div class="sent-top">
+              <div class="row-head">
+                <span class="icon-box"><img src="assets/sentiment-smile.svg" alt="" width="18" height="18" /></span>
+                <span class="eyebrow">Customer mood</span>
+              </div>
+              <div class="detected">
+                <img class="dot" src="assets/sentiment-indicator.svg" alt="" width="6" height="6" />
+                <span class="txt">Customer is frustrated</span>
+              </div>
+            </div>
+            <div class="context-note">
+              <div class="context-surface">
+                <img src="assets/icon-reply.svg" alt="" width="16" height="16" />
+                <p>Keep the reply calm &amp; reassuring</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer message (bottom-left) -->
+        <div class="card card-message">
+          <div class="glass">
+            <div class="msg-conv">
+              <div class="row-head">
+                <span class="icon-box"><img src="assets/icon-languages.svg" alt="" width="18" height="18" /></span>
+                <span class="eyebrow">Language support</span>
+              </div>
+              <div class="bubble"><p>El order wasel fein?</p></div>
+            </div>
+            <div class="lang-ctx"><p>Franco-Arabic</p></div>
+          </div>
+        </div>
+
+        <!-- Proactive outreach (bottom-right) -->
+        <div class="card card-proactive">
+          <div class="glass">
+            <div class="inner">
+              <div class="row-head">
+                <span class="icon-box"><img src="assets/icon-message.svg" alt="" width="18" height="18" /></span>
+                <span class="eyebrow">Proactive Outreach</span>
+              </div>
+              <div class="proactive-msg">
+                <p>Ahlan! Lsa 3andak 2 products fel cart. Te7eb asa3dak tekammel el order?</p>
+              </div>
+              <div class="quick">
+                <span class="chip dark">Ok</span>
+                <span class="chip light">Ba3deen</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center chat panel: live Cleo demo -->
+        <div class="center-panel">
+          <iframe class="demo-frame" src="kalamna-demo-en.html" title="Kalamna Cleo demo" loading="lazy" scrolling="no"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integration section -->
+    <section class="integration">
+      <p class="sub">Cleo works where your customers already are.</p>
+      <div class="logos">
+        <span class="logo"><img src="assets/logo-whatsapp.svg" alt="WhatsApp" width="24" height="24" /></span>
+        <span class="logo"><img src="assets/logo-messenger.svg" alt="Messenger" width="24" height="24" /></span>
+        <span class="logo"><img src="assets/logo-instagram.svg" alt="Instagram" width="24" height="24" /></span>
+        <span class="logo"><img src="assets/logo-facebook.svg" alt="Facebook" width="24" height="24" /></span>
+        <span class="logo"><img src="assets/logo-shopify.svg" alt="Shopify" width="24" height="24" /></span>
+        <span class="logo"><img src="assets/logo-easyorders.svg" alt="EasyOrders" width="24" height="23" /></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product / features section -->
+  <section class="product">
+    <div class="product-head">
+      <div class="head-left">
+        <span class="product-eyebrow">Product</span>
+        <h2 class="product-title">Not a chatbot. A teammate who never logs off.</h2>
+      </div>
+      <div class="head-right">
+        <p>Chatbots match keywords and repeat scripts. Cleo understands what your customer means, decides how to help, and follows through, the way your best support person would.</p>
+      </div>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-row row-1">
+        <article class="feature-card">
+          <div class="feature-icon"><img src="assets/feat-knows-business.svg" alt="" width="30" height="30" /></div>
+          <div class="feature-text">
+            <h3>Knows your business</h3>
+            <p>Cleo learns your products, prices, and policies from your files, and answers like someone who&rsquo;s worked with you for years.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><img src="assets/feat-emotion.svg" alt="" width="30" height="30" /></div>
+          <div class="feature-text">
+            <h3>Emotion-aware support</h3>
+            <p>It senses frustration or urgency, adjusts its tone, and moves sensitive conversations to the front of the line.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><img src="assets/feat-language.svg" alt="" width="30" height="30" /></div>
+          <div class="feature-text">
+            <h3>Speaks like your customers</h3>
+            <p>Egyptian Arabic, Franco, and English, understood naturally and answered in the customer&rsquo;s own style.</p>
+          </div>
+        </article>
+      </div>
+      <div class="feature-row row-2">
+        <article class="feature-card">
+          <div class="feature-icon"><img src="assets/feat-security.svg" alt="" width="30" height="30" /></div>
+          <div class="feature-text">
+            <h3>Security and privacy are built in</h3>
+            <p>Each business gets its own isolated workspace with controlled team access.</p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon"><img src="assets/feat-setup.svg" alt="" width="30" height="30" /></div>
+          <div class="feature-text">
+            <h3>Easy setup, no technical team needed</h3>
+            <p>Your team can launch and manage it from one dashboard.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works (auto-advancing stepper) -->
+  <section class="howitworks" id="howitworks">
+    <div class="product-head hiw-head">
+      <div class="head-left">
+        <span class="product-eyebrow">How it works</span>
+        <h2 class="product-title">Hire your AI agent in minutes.</h2>
+      </div>
+      <div class="head-right">
+        <p>No developers, no long training. Create your account, brief Cleo on your business, and it starts working.</p>
+      </div>
+    </div>
+
+    <div class="steps-stage" id="stepsStage">
+      <div class="steps-col">
+        <ol class="steps-list" id="stepsList">
+          <li class="step active">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Create your workspace</h3>
+            <p class="step-desc">Sign up, verify your email, and access your dashboard right away.</p>
+            <div class="step-tags">
+              <span class="step-tag">Business signup</span>
+              <span class="step-tag">Email verification</span>
+              <span class="step-tag">Instant dashboard access</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Configure your team and agent</h3>
+            <p class="step-desc">Add team members, set roles, and choose your bot name, tone, style, and default language.</p>
+            <div class="step-tags">
+              <span class="step-tag">Owner and staff roles</span>
+              <span class="step-tag">Language and hours setup</span>
+              <span class="step-tag">Bot personality settings</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Brief Cleo on your business</h3>
+            <p class="step-desc">Add FAQs, policies, product details, or service documents so the bot can answer from your real information.</p>
+            <div class="step-tags">
+              <span class="step-tag">PDF, DOCX, and TXT support</span>
+              <span class="step-tag">Track processing status</span>
+              <span class="step-tag">Paste text directly</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Generate your API key, and preview the widget</h3>
+            <p class="step-desc">Create a secure API key and preview the chat widget before going live.</p>
+            <div class="step-tags">
+              <span class="step-tag">One-click API key generation</span>
+              <span class="step-tag">Arabic and English preview</span>
+              <span class="step-tag">Light and dark preview</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">05</span>
+            <h3 class="step-title">Put Cleo to work</h3>
+            <p class="step-desc">Paste the widget snippet into your site and make the assistant available to customers.</p>
+            <div class="step-tags">
+              <span class="step-tag">Simple website integration</span>
+              <span class="step-tag">More channels coming soon</span>
+              <span class="step-tag">Ready-to-copy snippet</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">06</span>
+            <h3 class="step-title">Monitor chats and improve over time</h3>
+            <p class="step-desc">Review transcripts, track analytics, check ratings, and spot urgent or emotional conversations quickly.</p>
+            <div class="step-tags">
+              <span class="step-tag">Chat history and search</span>
+              <span class="step-tag">Ratings and reports</span>
+              <span class="step-tag">Emotion insights</span>
+              <span class="step-tag">Team visibility</span>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="media-col" id="mediaCol">
+        <div class="media-card active"><iframe class="demo-frame-step" data-src="kalamna-step-01.html" title="Step 1 — Create your workspace" loading="lazy" scrolling="no"></iframe></div>
+        <div class="media-card"><iframe class="demo-frame-step" data-src="kalamna-step-02.html" title="Step 2 — Configure your team and agent" loading="lazy" scrolling="no"></iframe></div>
+        <div class="media-card"><iframe class="demo-frame-step" data-src="kalamna-step-03.html" title="Step 3 — Brief Cleo on your business" loading="lazy" scrolling="no"></iframe></div>
+        <div class="media-card"><iframe class="demo-frame-step" data-src="kalamna-step-04.html" title="Step 4 — Generate your API key" loading="lazy" scrolling="no"></iframe></div>
+        <div class="media-card"><iframe class="demo-frame-step" data-src="kalamna-step-05.html" title="Step 5 — Put Cleo to work" loading="lazy" scrolling="no"></iframe></div>
+        <div class="media-card"><iframe class="demo-frame-step" data-src="kalamna-step-06.html" title="Step 6 — Monitor chats and improve" loading="lazy" scrolling="no"></iframe></div>
+        <div class="media-progress" id="mediaProgress"><span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard section -->
+  <section class="dashboard" id="dashboard">
+    <div class="product-head">
+      <div class="head-left">
+        <span class="product-eyebrow">The Dashboard</span>
+        <h2 class="product-title">You stay in charge.<br>Cleo does the work.</h2>
+      </div>
+      <div class="head-right">
+        <p>See every conversation Cleo handles, how customers felt, and where it needed help, then coach it in a few clicks.</p>
+      </div>
+    </div>
+
+    <div class="dash-demo">
+      <div class="dash-screen" id="dashScreen">
+        <iframe class="dash-frame" src="kalamna-tour-embed.html" title="Kalamna dashboard tour" loading="lazy" scrolling="no"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing section -->
+  <section class="pricing" id="pricing">
+    <div class="pricing-header">
+      <span class="pricing-eyebrow">Pricing · Now in early access</span>
+      <h2 class="pricing-title">Pay for the conversations Cleo handles.<br>Nothing more.</h2>
+      <p class="pricing-sub">Start on the free plan. Talk to us when you&rsquo;re ready for more.</p>
+    </div>
+
+    <div class="pricing-body">
+      <div class="plans">
+        <!-- Free -->
+        <article class="plan-card">
+          <div class="plan-top">
+            <h3 class="plan-name">Free</h3>
+            <p class="plan-desc">Try Cleo on your website, free.</p>
+          </div>
+          <div class="plan-price"><span class="num">0</span><span class="unit">EGP . Free forever</span></div>
+          <button class="plan-btn" type="button">Start free</button>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Cleo on your website</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Answers from your own documents</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Chat history and ratings</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Unlimited team members</span></div>
+          </div>
+        </article>
+
+        <!-- Starter (featured) -->
+        <article class="plan-card featured">
+          <span class="plan-badge">Most popular</span>
+          <div class="plan-top">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-desc">For small shops getting started.</p>
+          </div>
+          <div class="plan-price"><span class="num blue">500</span><span class="unit">EGP / month</span></div>
+          <button class="plan-btn primary" type="button">Talk to us</button>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Cleo on your website</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Answers from your own documents</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Chat history and ratings</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Unlimited team members</span></div>
+          </div>
+        </article>
+
+        <!-- Growth -->
+        <article class="plan-card">
+          <div class="plan-top">
+            <h3 class="plan-name">Growth</h3>
+            <p class="plan-desc">For growing businesses with daily chats.</p>
+          </div>
+          <div class="plan-price"><span class="num">1,000</span><span class="unit">EGP / month</span></div>
+          <button class="plan-btn" type="button">Talk to us</button>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Cleo on your website</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Answers from your own documents</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Chat history and ratings</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Unlimited team members</span></div>
+          </div>
+        </article>
+
+        <!-- Higher usage -->
+        <article class="plan-card">
+          <div class="plan-top">
+            <h3 class="plan-name">Higher usage</h3>
+            <p class="plan-desc">For high-volume stores and teams.</p>
+          </div>
+          <div class="plan-price"><span class="from">From</span><span class="num">2,000</span><span class="unit">EGP / month</span></div>
+          <button class="plan-btn" type="button">Talk to us</button>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Cleo on your website</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Answers from your own documents</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Chat history and ratings</span></div>
+            <div class="plan-feat"><img src="assets/pricing-check.svg" alt="" width="16" height="16" /><span>Unlimited team members</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Enterprise row -->
+      <div class="enterprise-row">
+        <div class="enterprise-left">
+          <div class="enterprise-icon"><img src="assets/pricing-enterprise.svg" alt="" width="20" height="20" /></div>
+          <div class="enterprise-copy">
+            <span class="t">Enterprise</span>
+            <span class="d">Custom volume, integrations, and dedicated support for larger teams.</span>
+          </div>
+        </div>
+        <button class="plan-btn" type="button">Talk to us</button>
+      </div>
+
+      <!-- Add-ons -->
+      <div class="addons">
+        <span class="addons-eyebrow">Add-ons · One-time fees</span>
+        <div class="addons-items">
+          <div class="addon-card">
+            <div class="addon-icon"><img src="assets/pricing-setup.svg" alt="" width="20" height="20" /></div>
+            <div class="addon-text">
+              <span class="t">Setup &amp; onboarding</span>
+              <span class="d">We get your business live on Kalamna, the right way.</span>
+            </div>
+          </div>
+          <div class="addon-card">
+            <div class="addon-icon"><img src="assets/pricing-integrations.svg" alt="" width="20" height="20" /></div>
+            <div class="addon-text">
+              <span class="t">Custom integrations</span>
+              <span class="d">We connect Cleo to your specific tools and workflows.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="pricing-foot">Early-access pricing · Billed monthly in EGP · Annual plans coming soon</p>
+    </div>
+  </section>
+
+  <!-- Contact (Talk to us) section -->
+  <section class="contact" id="contact">
+    <div class="contact-header">
+      <span class="contact-eyebrow">Talk to us</span>
+      <div class="contact-titleblock">
+        <h2 class="contact-title">Let&rsquo;s make customer support work smarter.</h2>
+        <p class="contact-sub">Connect with us to discover how Kalamna can support your business.</p>
+      </div>
+      <div class="contact-login">
+        <span class="ask">Already have an account?</span>
+        <a href="#">Log in
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="form-stage">
+    <div class="contact-waves" aria-hidden="true">
+      <img class="w-left" src="assets/contact-wave-left.png" alt="" />
+      <img class="w-right" src="assets/contact-wave-left.png" alt="" />
+    </div>
+
+    <form class="form-card" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label" for="cf-name">Your name</label>
+          <input class="form-input" id="cf-name" name="name" type="text" placeholder="e.g. Mona Adel" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cf-company">Company / brand</label>
+          <input class="form-input" id="cf-company" name="company" type="text" placeholder="e.g. Nile Home Store" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label" for="cf-email">Work email</label>
+          <input class="form-input" id="cf-email" name="email" type="email" placeholder="you@company.com" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="cf-phone">WhatsApp number <span class="opt">(optional)</span></label>
+          <div class="whatsapp">
+            <span class="prefix"><span>+20</span><span class="bar"></span></span>
+            <input id="cf-phone" name="phone" type="tel" inputmode="tel" placeholder="10 1234 5678" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="cf-message">Message</label>
+        <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell us about your business and what you want Cleo to handle."></textarea>
+      </div>
+
+      <button class="form-submit" type="submit">Send message</button>
+    </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-top">
+        <div class="footer-logo-row">
+          <a class="footer-logo" href="#" aria-label="Kalamna">
+            <img class="footer-logo-base" src="assets/nav-logo.svg" alt="Kalamna" width="179" height="30" />
+            <span class="footer-logo-shimmer" aria-hidden="true"></span>
+          </a>
+          <span class="footer-rule"></span>
+        </div>
+
+        <nav class="footer-cols">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="#">Features</a></li>
+              <li><a href="#howitworks">How it works</a></li>
+              <li><a href="#">Integrations</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Getting started</a></li>
+              <li><a href="#">Widget setup</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">Book a demo</a></li>
+              <li><a href="#contact">Contact us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col connect">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/company/kalamnaa/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://x.com/kalamnaai" target="_blank" rel="noopener noreferrer">X (formerly Twitter)</a></li>
+              <li><a href="https://www.instagram.com/kalamnatech" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@kalamnatech" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="mailto:support@kalamna.tech">support@kalamna.tech</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Kalamna · <span class="ar">كلامنا</span>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var stage = document.getElementById('stepsStage');
+    if (!stage) return;
+    var list = document.getElementById('stepsList');
+    var steps = Array.prototype.slice.call(list.children);
+    var cards = Array.prototype.slice.call(document.querySelectorAll('#mediaCol .media-card'));
+    var progress = document.getElementById('mediaProgress');
+    var mediaCol = document.getElementById('mediaCol');
+    var active = 0;
+    var timer = null;
+    var running = false;
+    // Per-step durations (ms), matched to each demo's own animation length so the bar
+    // fills while the demo plays and we advance right when it finishes. Tune freely.
+    var DURATIONS = [17100, 20600, 15200, 14100, 14100, 13500];
+    var stepStart = 0, remaining = 0;
+
+    function setScale() {
+      if (!mediaCol) return;
+      var s = Math.min(1, mediaCol.clientWidth / 623);
+      mediaCol.style.setProperty('--demo-scale', s.toFixed(4));
+    }
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isMobile = function () { return window.matchMedia('(max-width: 960px)').matches; };
+
+    function layout() {
+      if (isMobile()) { list.style.transform = 'none'; return; }
+      var el = steps[active];
+      var colH = list.parentNode.clientHeight || 520;
+      var offset = (colH - el.offsetHeight) / 2;   // vertically center the active step
+      list.style.transform = 'translateY(' + (-(el.offsetTop - offset)) + 'px)';
+    }
+    // (re)start the active demo from frame 0 so it plays in sync with the bar
+    function playActive() {
+      var f = cards[active] && cards[active].querySelector('iframe[data-src]');
+      if (f) { f.src = f.getAttribute('data-src'); }
+    }
+    // fill the bar over this step's own duration
+    function startBar() {
+      if (!progress || reduce || isMobile() || !running) return;
+      progress.style.setProperty('--bar-dur', (DURATIONS[active] / 1000) + 's');
+      progress.classList.remove('run');
+      void progress.offsetWidth;
+      progress.classList.add('run');
+    }
+    function render() {
+      steps.forEach(function (s, i) { s.classList.toggle('active', i === active); });
+      cards.forEach(function (c, i) { c.classList.toggle('active', i === active); });
+      setScale();
+      layout();
+    }
+    function go(i) {
+      active = (i % steps.length + steps.length) % steps.length;
+      render();
+      if (running) { playActive(); startBar(); }
+      schedule();
+    }
+    function next() { go(active + 1); }
+    function schedule() {
+      clearTimeout(timer);
+      if (reduce || isMobile() || !running) return;
+      stepStart = performance.now();
+      remaining = DURATIONS[active];
+      timer = setTimeout(next, remaining);
+    }
+    function start() {
+      if (running) return;
+      running = true;
+      render();
+      playActive();
+      startBar();
+      schedule();
+    }
+    function stop() {
+      running = false;
+      clearTimeout(timer);
+      if (progress) progress.classList.remove('run');
+    }
+
+    // Click a dimmed step to jump to it
+    steps.forEach(function (s, i) {
+      s.addEventListener('click', function () { if (i !== active) go(i); });
+    });
+
+    // Pause on hover so people can read; resume from where it paused on leave
+    var progSpan = progress ? progress.querySelector('span') : null;
+    stage.addEventListener('mouseenter', function () {
+      if (!running) return;
+      clearTimeout(timer);
+      remaining = Math.max(0, remaining - (performance.now() - stepStart));
+      if (progSpan) progSpan.style.animationPlayState = 'paused';
+    });
+    stage.addEventListener('mouseleave', function () {
+      if (!running) return;
+      if (progSpan) progSpan.style.animationPlayState = '';
+      stepStart = performance.now();
+      clearTimeout(timer);
+      timer = setTimeout(next, Math.max(0, remaining));
+    });
+
+    // Scroll within the section advances steps (releases at the ends so the page keeps scrolling)
+    var wheelLock = false;
+    stage.addEventListener('wheel', function (e) {
+      if (reduce || isMobile() || !running) return;
+      var down = e.deltaY > 0;
+      var canMove = (down && active < steps.length - 1) || (!down && active > 0);
+      if (!canMove) return;            // at an end → let the page scroll
+      e.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      setTimeout(function () { wheelLock = false; }, 650);
+      go(active + (down ? 1 : -1));
+    }, { passive: false });
+
+    // Only run while the section is on screen
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && en.intersectionRatio > 0.25) start();
+        else stop();
+      });
+    }, { threshold: [0, 0.25, 0.5] });
+    io.observe(stage);
+
+    window.addEventListener('resize', function () { setScale(); render(); });
+    setScale();
+    render();
+  })();
+  </script>
+</body>
+</html>
