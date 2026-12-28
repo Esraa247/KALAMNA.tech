@@ -1828,5 +1828,179 @@
     render();
   })();
   </script>
+  <!-- ===== Cleo chat widget (working input) ===== -->
+<style>
+  .cleo-widget { position: fixed; right: 24px; bottom: 24px; z-index: 1200;
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; }
+  .cleo-launcher {
+    position: relative; width: 56px; height: 56px; border: none; cursor: pointer;
+    border-radius: 50%; background: #06131d; padding: 0 0 0 3.5px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 10px 26px -6px rgba(6,19,29,.45), 0 0 11px rgba(22,243,239,.12);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .cleo-launcher:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -6px rgba(6,19,29,.5), 0 0 16px rgba(22,243,239,.2); }
+  .cleo-launcher:active { transform: translateY(0); }
+  .cleo-launcher svg { display: block; height: 34px; width: auto; }
+
+  .cleo-panel {
+    position: absolute; right: 0; bottom: calc(100% + 16px);
+    width: 380px; height: 520px; max-height: calc(100vh - 112px);
+    background: #fff; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column;
+    box-shadow: 0 2px 6px rgba(0,32,60,.06), 0 24px 60px rgba(0,32,60,.16);
+    transform-origin: bottom right;
+    opacity: 0; visibility: hidden; transform: translateY(16px) scale(.96);
+    transition: opacity .26s ease, transform .32s cubic-bezier(.22,1,.36,1), visibility .32s;
+  }
+  .cleo-widget.open .cleo-panel { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+  .cleo-header { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid #d8dadf; }
+  .cleo-avatar { position: relative; width: 44px; height: 44px; flex-shrink: 0; }
+  .cleo-avatar .ring { width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1.5px solid #2c76ff;
+    box-shadow: 0 0 8.56px rgba(22,243,239,.12); display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding-left: 2.75px; }
+  .cleo-avatar .ring svg { display: block; height: 27px; width: auto; }
+  .cleo-avatar .status { position: absolute; right: 0; bottom: 1px; width: 12px; height: 12px; display: block; }
+  .cleo-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .cleo-title .name { display: flex; align-items: center; gap: 8px; }
+  .cleo-title .name > span:first-child { font-weight: 600; font-size: 17px; color: #00203c; line-height: 1.2; }
+  .cleo-title .badge { background: #f0f8ff; color: #6a7282; font-size: 12px; line-height: 1.3; padding: 2px 8px; border-radius: 999px; }
+  .cleo-title .sub { font-size: 14px; color: #6a7282; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cleo-close { width: 20px; height: 20px; border: none; background: none; padding: 0; cursor: pointer; flex-shrink: 0; opacity: .7; transition: opacity .15s ease; }
+  .cleo-close:hover { opacity: 1; }
+  .cleo-close svg { display: block; width: 20px; height: 20px; }
+
+  .cleo-messages { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px 16px; overflow-y: auto; }
+  .cleo-messages .today { display: flex; justify-content: center; }
+  .cleo-messages .today span { background: #f0f8ff; color: #6a7282; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
+  .cleo-msg { align-self: flex-start; display: flex; gap: 10px; align-items: flex-start; background: #f0f8ff; border-radius: 16px; padding: 11px 14px; max-width: 85%; }
+  .cleo-msg .spark { width: 14px; height: 14px; display: block; margin-top: 4px; flex-shrink: 0; }
+  .cleo-msg p { margin: 0; font-size: 15px; line-height: 22px; color: #00203c; }
+  .cleo-msg.user { align-self: flex-end; background: #2c76ff; }
+  .cleo-msg.user p { color: #fff; }
+
+  .cleo-composer { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 14px; }
+  .cleo-input { width: 100%; height: 50px; display: flex; align-items: center; gap: 10px; background: #f0f8ff; border-radius: 999px; padding: 0 8px 0 18px; box-sizing: border-box; }
+  .cleo-input input { flex: 1; min-width: 0; border: none; background: transparent; outline: none; font-family: inherit; font-size: 15px; color: #00203c; }
+  .cleo-input input::placeholder { color: #6a7282; }
+  .cleo-input button { border: none; background: none; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; }
+  .cleo-input button:hover { background: #e2efff; }
+  .cleo-input svg { width: 18px; height: 18px; display: block; flex-shrink: 0; }
+  .cleo-powered { font-weight: 500; font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase; color: #6a7282; }
+
+  @media (max-width: 440px) {
+    .cleo-widget { right: 16px; bottom: 16px; }
+    .cleo-panel { width: calc(100vw - 32px); }
+  }
+</style>
+
+<div class="cleo-widget" id="cleoWidget">
+  <div class="cleo-panel" role="dialog" aria-label="Cleo chat" aria-hidden="true">
+    <header class="cleo-header">
+      <div class="cleo-avatar">
+        <span class="ring">
+          <svg viewBox="0 0 102.752 160.854" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M19.5322 70.2617L91.5049 17.4336L102.752 31.834L25.8857 89.5381L87.8916 160.196H65.4453L19.5322 110.634V160.854H0V0H19.5322V70.2617Z" fill="url(#cleoKH)"/>
+            <defs><linearGradient id="cleoKH" x1="13.3127" y1="64.4085" x2="105.801" y2="64.481" gradientUnits="userSpaceOnUse">
+              <stop offset="0.096" stop-color="#2C76FF"/><stop offset="0.394" stop-color="#52C2FF"/><stop offset="0.865" stop-color="#16F3EF"/>
+            </linearGradient></defs>
+          </svg>
+        </span>
+        <svg class="status" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="#22C55E" stroke="#fff" stroke-width="2"/></svg>
+      </div>
+      <div class="cleo-title">
+        <div class="name"><span>Cleo</span><span class="badge">Chat</span></div>
+        <div class="sub">Smart support to help you 24/7</div>
+      </div>
+      <button class="cleo-close" type="button" id="cleoClose" aria-label="Close chat">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M15 5L5 15M5 5l10 10" stroke="#6A7282" stroke-width="1.667" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="cleo-messages" id="cleoMessages">
+      <div class="today"><span>Today</span></div>
+      <div class="cleo-msg">
+        <svg class="spark" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 .583l1.283 5.134L13.417 7l-5.134 1.283L7 13.417 5.717 8.283.583 7l5.134-1.283L7 .583Z" fill="#4794DC"/></svg>
+        <p>Hi there! How can I help you today?</p>
+      </div>
+    </div>
+
+    <div class="cleo-composer">
+      <form class="cleo-input" id="cleoForm">
+        <input id="cleoText" type="text" placeholder="Type your message..." autocomplete="off" aria-label="Message">
+        <button type="submit" aria-label="Send message">
+          <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 9h13M9.5 3.5L15 9l-5.5 5.5" stroke="#2C76FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+      <div class="cleo-powered">Powered by Kalamna.tech</div>
+    </div>
+  </div>
+
+  <button class="cleo-launcher" type="button" id="cleoLauncher" aria-label="Open chat" aria-expanded="false">
+    <svg viewBox="0 0 23.8047 37.2637" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M4.52441 16.2773L21.1992 4.03906L23.8047 7.375L5.99707 20.7422L20.3613 37.1123H15.1611L4.52441 25.6289V37.2637H0V0H4.52441V16.2773Z" fill="url(#cleoKL)"/>
+      <defs><linearGradient id="cleoKL" x1="3.08417" y1="14.921" x2="24.5111" y2="14.9378" gradientUnits="userSpaceOnUse">
+        <stop offset="0.053" stop-color="#52C2FF"/><stop offset="0.337" stop-color="#2C76FF"/><stop offset="0.966" stop-color="#16F3EF"/>
+      </linearGradient></defs>
+    </svg>
+  </button>
+</div>
+
+<script>
+  (function () {
+    var widget = document.getElementById('cleoWidget');
+    var launcher = document.getElementById('cleoLauncher');
+    var closeBtn = document.getElementById('cleoClose');
+    var panel = widget.querySelector('.cleo-panel');
+    var messages = document.getElementById('cleoMessages');
+    var form = document.getElementById('cleoForm');
+    var text = document.getElementById('cleoText');
+
+    function setOpen(open) {
+      widget.classList.toggle('open', open);
+      launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
+      launcher.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) setTimeout(function () { text.focus(); }, 260);
+    }
+
+    launcher.addEventListener('click', function () { setOpen(!widget.classList.contains('open')); });
+    closeBtn.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && widget.classList.contains('open')) setOpen(false);
+    });
+
+    var replies = [
+      'Sure, I can help with that. Pricing, delivery and returns are the three things I get asked most.',
+      'Got it. Let me check that for you.',
+      'You can track your order from the dashboard, or I can pass this to the team.',
+      'Anything else I can help with?'
+    ];
+    var r = 0;
+
+    function addMessage(body, who) {
+      var row = document.createElement('div');
+      row.className = 'cleo-msg' + (who === 'user' ? ' user' : '');
+      var p = document.createElement('p');
+      p.textContent = body;
+      row.appendChild(p);
+      messages.appendChild(row);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = text.value.trim();
+      if (!value) return;
+      addMessage(value, 'user');
+      text.value = '';
+      setTimeout(function () { addMessage(replies[r++ % replies.length], 'bot'); }, 700);
+    });
+  })();
+</script>
+
 </body>
 </html>
