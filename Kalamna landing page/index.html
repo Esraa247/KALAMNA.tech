@@ -1828,7 +1828,7 @@
     render();
   })();
   </script>
-  <!-- ===== Cleo chat widget (working input) ===== -->
+<!-- ===== Cleo chat widget (working input) ===== -->
 <style>
   .cleo-widget { position: fixed; right: 24px; bottom: 24px; z-index: 1200;
     font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif; }
@@ -1869,7 +1869,8 @@
   .cleo-close:hover { opacity: 1; }
   .cleo-close svg { display: block; width: 20px; height: 20px; }
 
-  .cleo-messages { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 12px 16px; overflow-y: auto; }
+  .cleo-messages { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; overflow-y: auto; }
+  .cleo-messages > :first-child { margin-top: auto; }
   .cleo-messages .today { display: flex; justify-content: center; }
   .cleo-messages .today span { background: #f0f8ff; color: #6a7282; font-size: 12px; padding: 4px 12px; border-radius: 999px; }
   .cleo-msg { align-self: flex-start; display: flex; gap: 10px; align-items: flex-start; background: #f0f8ff; border-radius: 16px; padding: 11px 14px; max-width: 85%; }
@@ -1973,13 +1974,26 @@
       if (e.key === 'Escape' && widget.classList.contains('open')) setOpen(false);
     });
 
-    var replies = [
-      'Sure, I can help with that. Pricing, delivery and returns are the three things I get asked most.',
-      'Got it. Let me check that for you.',
-      'You can track your order from the dashboard, or I can pass this to the team.',
-      'Anything else I can help with?'
+    var intents = [
+      { k: ['hi', 'hello', 'hey', 'salam', 'salaam', 'marhaba'], r: "Hi! I'm Cleo. Ask me what Kalamna does, how it works, or what it costs." },
+      { k: ['price', 'pricing', 'cost', 'plan', 'subscription', 'how much', 'expensive', 'cheap'], r: "There's a full breakdown on the pricing page. Want me to point you to it?" },
+      { k: ['language', 'arabic', 'franco', 'english', 'dialect'], r: "Cleo handles Egyptian Arabic, Franco-Arabic and English, and replies in the customer's own style." },
+      { k: ['whatsapp', 'instagram', 'messenger', 'facebook', 'telegram', 'integrat', 'channel', 'website'], r: 'Cleo works where your customers already are: WhatsApp, Instagram, Messenger, Facebook, Telegram and your website.' },
+      { k: ['demo', 'try', 'sign up', 'signup', 'free', 'trial'], r: 'You can start free from the top of the page, no card needed.' },
+      { k: ['how does', 'how do', 'how it works', 'setup', 'set up', 'work'], r: 'You brief Cleo on your products and policies once. From then on it answers on its own and hands over to your team when it should.' },
+      { k: ['what is', 'what does', 'what do', 'what can', 'who', 'about'], r: 'Kalamna is an AI support agent that understands Egyptian Arabic. It answers your customers, reads their mood, and brings your team in only when it matters.' },
+      { k: ['human', 'agent', 'person', 'team', 'sales', 'contact'], r: 'Sure, passing this to the team now. Someone will reply here in a few minutes.' }
     ];
-    var r = 0;
+
+    function replyFor(message) {
+      var m = message.toLowerCase();
+      for (var i = 0; i < intents.length; i++) {
+        for (var j = 0; j < intents[i].k.length; j++) {
+          if (m.indexOf(intents[i].k[j]) !== -1) return intents[i].r;
+        }
+      }
+      return 'Good question. Let me pass it to the team so they can answer properly.';
+    }
 
     function addMessage(body, who) {
       var row = document.createElement('div');
@@ -1997,10 +2011,11 @@
       if (!value) return;
       addMessage(value, 'user');
       text.value = '';
-      setTimeout(function () { addMessage(replies[r++ % replies.length], 'bot'); }, 700);
+      setTimeout(function () { addMessage(replyFor(value), 'bot'); }, 700);
     });
   })();
 </script>
+
 
 </body>
 </html>
